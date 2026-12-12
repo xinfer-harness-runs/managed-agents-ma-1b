@@ -32,6 +32,7 @@ services:
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       PUBLIC_URL: ${PUBLIC_URL:-}
+      BUILD_LABEL: ${BUILD_LABEL:-}
     expose:
       - "3000"
     depends_on:

@@ -28,6 +28,7 @@ Settings, all read from the environment:
 | `AI_MODEL` | The model of AI players: `fake` (the default), `fake-illegal`, or a model of Anthropic's Messages API |
 | `ANTHROPIC_API_KEY` | The key for Anthropic's Messages API |
 | `PUBLIC_URL` | The address the product is served at, for links in invitation emails |
+| `BUILD_LABEL` | A short name for this copy of the product, such as `oa-2`, shown in the nav bar after "Guandan"; nothing when unset |
 | `COPY_NAME` | This copy's name, at `/health` and for the other copies; the host name when unset |
 | `COPY_ADDRESS` | Where the other copies reach this one, such as `http://10.0.0.5:3000`; this machine's address when unset |
 

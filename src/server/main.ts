@@ -16,6 +16,7 @@ const server = await startServer({
   port: Number(process.env.PORT ?? 3000),
   testMode: process.env.TEST_MODE === "1",
   webDir: path.resolve(here, "../web"),
+  buildLabel: env.BUILD_LABEL || undefined,
   databaseUrl: env.DATABASE_URL || undefined,
   publicUrl: env.PUBLIC_URL || undefined,
   aiModel: env.AI_MODEL || undefined,

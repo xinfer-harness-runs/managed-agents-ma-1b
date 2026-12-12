@@ -37,6 +37,8 @@ export interface ServerOptions {
   testMode: boolean;
   /** Folder of the built web app; when missing, no pages are served. */
   webDir?: string;
+  /** `BUILD_LABEL`: a short name for this copy of the product, which the nav bar shows (R75). */
+  buildLabel?: string;
   /** The Postgres database (R33). Without one, everything is kept in memory. */
   databaseUrl?: string;
   /** The email provider (section 4.1); none when missing. */
@@ -112,15 +114,27 @@ const TYPES: Record<string, string> = {
   ".json": "application/json",
 };
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+/** The app's page with BUILD_LABEL in its head, where the nav bar reads it (R75). */
+function withBuildLabel(page: Buffer, label: string): Buffer {
+  const html = page.toString("utf8");
+  const meta = '<meta name="build-label" content="' + escapeHtml(label) + '" />';
+  const at = html.indexOf("</head>");
+  return Buffer.from(at < 0 ? meta + html : html.slice(0, at) + meta + html.slice(at));
+}
+
 /** Serves a file of the web app, or its index.html for the app's pages. */
-async function serveWeb(webDir: string, urlPath: string, res: http.ServerResponse): Promise<boolean> {
+async function serveWeb(webDir: string, urlPath: string, res: http.ServerResponse, buildLabel: string): Promise<boolean> {
   const root = nodePath.resolve(webDir);
   const file = nodePath.resolve(root, "." + decodeURIComponent(urlPath));
   const inside = file.startsWith(root + nodePath.sep);
   const candidates = inside && nodePath.extname(file) ? [file] : [nodePath.join(root, "index.html")];
   for (const f of candidates) {
     try {
-      const body = await fs.readFile(f);
+      let body: Buffer = await fs.readFile(f);
+      if (buildLabel && f === nodePath.join(root, "index.html")) body = withBuildLabel(body, buildLabel);
       const immutable = f.includes(nodePath.sep + "assets" + nodePath.sep);
       res.writeHead(200, {
         "content-type": TYPES[nodePath.extname(f)] ?? "application/octet-stream",
@@ -344,7 +358,7 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
       return sendJson(res, 404, { error: "notFound" });
     }
 
-    if (opts.webDir && method === "GET" && !path.startsWith("/api/") && (await serveWeb(opts.webDir, path, res))) return;
+    if (opts.webDir && method === "GET" && !path.startsWith("/api/") && (await serveWeb(opts.webDir, path, res, opts.buildLabel?.trim() ?? ""))) return;
     sendJson(res, 404, { error: "notFound" });
   }
 

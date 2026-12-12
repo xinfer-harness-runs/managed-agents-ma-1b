@@ -79,6 +79,8 @@ export default defineConfig({
       TEST_MODE: "1",
       EMAIL_PROVIDER: "test",
       AI_MODEL: "fake",
+      // The nav bar shows it after the brand, in lowercase (R75).
+      BUILD_LABEL: "E2E-Build",
       // The browsers share this machine with the server; a fixed load keeps it from counting as busy (R64).
       GUANDAN_FIXED_LOAD: "0.05,0.1",
       E2E_SCHEMA: SCHEMA,

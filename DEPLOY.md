@@ -67,6 +67,7 @@ ANTHROPIC_API_KEY=<key>
 |---|---|---|
 | `POSTGRES_PASSWORD` | The password of the database user `guandan` | `guandan` |
 | `PUBLIC_URL` | The address people use, for the links in invitation emails | taken from each request |
+| `BUILD_LABEL` | A short name for this copy of the product, such as `oa-2`, shown in gray after "Guandan" in the nav bar | nothing shown |
 | `EMAIL_PROVIDER`, `SMTP_URL`, `EMAIL_FROM` | Email through an SMTP server | no email |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile | off |
 | `AI_MODEL`, `ANTHROPIC_API_KEY` | The model of AI players, and the key for Anthropic's Messages API | `fake` |

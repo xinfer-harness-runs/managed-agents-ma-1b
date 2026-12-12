@@ -62,6 +62,36 @@ test("every page starts with the nav bar: the brand, About and the language butt
   }
 });
 
+test("BUILD_LABEL follows the brand: small, lowercase, sans-serif and gray, the same in Chinese (R75)", async ({ page, request }) => {
+  // The browser tests' server runs with BUILD_LABEL=E2E-Build.
+  for (const path of await paths(request)) {
+    await page.goto(path);
+    const bar = page.getByRole("banner");
+    const brand = bar.getByRole("link", { name: "Guandan", exact: true });
+    const name = brand.locator(".brand-name");
+    const label = bar.locator(".build-label");
+    await expect(label).toBeVisible();
+    expect(await label.innerText()).toBe("e2e-build");
+    expect(await css(label, "color")).toBe("rgb(107, 110, 104)");
+    expect(await css(label, "font-family")).not.toMatch(/Georgia/);
+    expect(await css(label, "font-family")).toMatch(/sans-serif/);
+    expect(parseFloat(await css(label, "font-size"))).toBeLessThan(parseFloat(await css(name, "font-size")));
+    const [n, l, a] = [await box(name), await box(label), await box(bar.getByRole("link", { name: "About", exact: true }))];
+    // Right after "Guandan", on its line, and before About.
+    expect(l.x).toBeGreaterThanOrEqual(n.x + n.width);
+    expect(l.x).toBeLessThan(n.x + n.width + 16);
+    expect(l.y).toBeGreaterThanOrEqual(n.y - 1);
+    expect(l.y + l.height).toBeLessThanOrEqual(n.y + n.height + 1);
+    expect(l.x + l.width).toBeLessThan(a.x);
+  }
+  await page.goto("/about");
+  await page.getByRole("button", { name: "中文" }).click();
+  const bar = page.getByRole("banner");
+  await expect(bar.getByRole("link", { name: "掼蛋", exact: true })).toBeVisible();
+  expect(await bar.locator(".build-label").innerText()).toBe("e2e-build");
+  await page.getByRole("button", { name: "English" }).click();
+});
+
 test("the brand reads 掼蛋 in Chinese (R75)", async ({ page }) => {
   await page.goto("/about");
   await page.getByRole("button", { name: "中文" }).click();

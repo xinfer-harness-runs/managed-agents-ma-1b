@@ -447,3 +447,20 @@ Decisions made while building, newest last. For each: the date, the decision, an
   are light buttons side by side; "Start match" and "Join" are gold, each in its own row, as wide as their text. Room
   voice's controls follow the seats, before the invite form.
 
+## 2026-12-12: BUILD_LABEL in the nav bar (section 4.1, R75)
+
+- **How the label reaches the page.** The server reads `BUILD_LABEL` and, when it is set and not only spaces, adds
+  `<meta name="build-label" content="...">` to the head of the app's page each time it serves it, with the label's
+  text escaped for HTML. The nav bar reads that tag when it draws. So the label shows with the first paint, needs no
+  extra request (`/api/config` would make the bar change after it loads), and the one built image serves any label.
+  The web app's other files are served unchanged.
+- **Where it sits.** In a span right after the brand's link, not inside it, so the link is still named "Guandan"
+  (掼蛋) and the bar still has only three things to click or tab to. The brand and the label share one group at the
+  left of the bar, aligned on their text's baseline.
+- **Its look.** 12 pixels, normal weight, the page's sans-serif face, `#6b6e68`. "In lowercase": the page shows the
+  text lowercased, so `OA-2` reads `oa-2`. A label too long for the bar is cut with an ellipsis rather than pushing
+  About off a phone's screen. The label isn't translated.
+- **Empty means unset.** A label of only spaces counts as empty, and the bar shows nothing after "Guandan".
+- **Docker Compose** passes `BUILD_LABEL` to every copy, empty by default; all copies show the same label.
+- **The browser tests' server** runs with `BUILD_LABEL=E2E-Build`, so they check the label on every page; the unit
+  and integration tests check the unset and empty cases.

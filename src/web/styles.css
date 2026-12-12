@@ -63,6 +63,23 @@ a {
   text-decoration: none;
 }
 
+.navbar-start {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* BUILD_LABEL's text, right after the brand's name. */
+.build-label {
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: lowercase;
+  color: #6b6e68;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .brand-mark {
   width: 32px;
   height: 32px;
