@@ -1,0 +1,31 @@
+{
+  "commit": "0452687f320a12b70ffc6ea9bcef6c38e01ed039",
+  "at": "2026-12-12T07:30:19.240Z",
+  "ok": true,
+  "steps": [
+    {
+      "step": "policy",
+      "ok": true,
+      "ms": 4536,
+      "detail": ""
+    },
+    {
+      "step": "build",
+      "ok": true,
+      "ms": 9966,
+      "detail": ""
+    },
+    {
+      "step": "up",
+      "ok": true,
+      "ms": 10073,
+      "detail": ""
+    },
+    {
+      "step": "health",
+      "ok": true,
+      "ms": 1300,
+      "detail": ""
+    }
+  ]
+}
